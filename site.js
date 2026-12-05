@@ -467,6 +467,67 @@
       }).join("");
     }
   }
+
+  /* ---------- Journey page ---------- */
+
+  var journeyEl = $(".journey");
+  if (journeyEl) {
+    var J = window.JOURNEY || {};
+    var JSTATUS = {
+      shipped: { label: "Shipped", cls: "s-built" },
+      in_progress: { label: "In progress", cls: "s-building" },
+      planned: { label: "Planned", cls: "s-planned" },
+      learning_build: { label: "Learning build", cls: "s-learning" }
+    };
+    var tkey = function (t) { return slug(t); };
+    var evid = function (arr) {
+      var items = (arr || []).map(function (l) {
+        return "<li>" + (l.url
+          ? '<a class="out" href="' + esc(l.url) + '">' + esc(l.label) + ' <span aria-hidden="true">↗</span></a>'
+          : "<span>" + esc(l.label) + "</span>") + "</li>";
+      }).join("");
+      return items ? '<div class="tl-evidence"><span class="tl-k">Evidence</span><ul>' + items + "</ul></div>" : "";
+    };
+    var line = function (key, label, text) {
+      return text ? '<p class="tl-line"><span class="tl-k t-' + key + '">' + label + " ·</span> " + rich(text) + "</p>" : "";
+    };
+    var entries = (J.entries || []).map(function (e, i) {
+      var st = JSTATUS[e.status];
+      var hollow = e.hollow || e.status === "planned";
+      return '<li class="tl-item' + (hollow ? " is-hollow" : "") + '">' +
+        '<div class="tl-date">' + esc(e.date) + "</div>" +
+        '<div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>' +
+        '<div class="tl-body"><h2>' + esc(e.title) + "</h2>" +
+        (st ? '<p class="tl-status"><span class="status ' + st.cls + '"><span class="dot" aria-hidden="true"></span>' + st.label + "</span></p>" : "") +
+        (e.summary ? '<p class="tl-summary">' + rich(e.summary) + "</p>" : "") +
+        evid(e.evidence) + line("health", "Health", e.health) + line("family", "Family", e.family) +
+        (e.insight ? '<p class="tl-insight"><em>What changed: ' + rich(e.insight) + "</em></p>" : "") +
+        "</div></li>";
+    }).join("");
+
+    var ctaLinks = [
+      { label: "email", href: SITE.email ? "mailto:" + SITE.email : "" },
+      { label: "linkedin", href: SITE.linkedin },
+      { label: "github", href: SITE.github }
+    ].filter(function (c) { return c.href; }).map(function (c) {
+      return '<a class="out" href="' + esc(c.href) + '">' + c.label + ' <span aria-hidden="true">↗</span></a>';
+    }).join("");
+
+    document.title = (SITE.name || "Mani") + " | " + (J.title || "Journey");
+    journeyEl.innerHTML =
+      '<section class="page-intro journey-head">' +
+        '<p class="kicker mono">' + esc(J.eyebrow || "") + "</p>" +
+        "<h1>" + esc(J.title || "Journey") + "</h1></section>" +
+      '<section class="journey-why" aria-labelledby="why-h"><h2 id="why-h">' + esc(J.introTitle || "") + "</h2><div>" +
+        [].concat(J.intro || []).map(function (t) { return "<p>" + rich(t) + "</p>"; }).join("") +
+        (J.threads && J.threads.length ? '<ul class="threads" aria-label="Threads">' +
+          J.threads.map(function (t) { return '<li class="t-' + tkey(t) + '"><span class="dot" aria-hidden="true"></span>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+      "</div></section>" +
+      '<section aria-label="Timeline"><ol class="timeline">' + entries + "</ol></section>" +
+      '<section class="journey-cta" aria-labelledby="cta-h"><h2 id="cta-h">' + esc((J.cta && J.cta.title) || "") + "</h2>" +
+        (ctaLinks ? '<p class="links">' + ctaLinks + "</p>" : "") + "</section>";
+  }
+
   /* ---------- Articles page ---------- */
 
   function fmtDate(iso) {

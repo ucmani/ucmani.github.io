@@ -509,6 +509,53 @@ code { font: 0.85em var(--mono); background: var(--bg-elevated); padding: 0.1em 
 .foot-name { font: 1.15rem var(--serif); }
 .site-foot p { margin: 0.2rem 0 0; color: var(--fg-muted); font-size: 0.82rem; }
 
+
+/* Journey page */
+.journey-head { padding-bottom: 0; }
+.journey-head .kicker { margin-bottom: 1.1rem; }
+.journey-why { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; padding: 2rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+.journey-why h2 { font: 500 1.2rem/1.35 var(--serif); letter-spacing: -0.015em; margin: 0; }
+.journey-why p { margin: 0; max-width: 62ch; color: var(--fg-soft); }
+.journey-why p + p { margin-top: 0.8rem; }
+.threads { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.threads li {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font: 0.68rem/1.5 var(--mono);
+  background: var(--bg-elevated);
+  border-radius: 100px;
+  padding: 0.15rem 0.6rem;
+}
+.t-engineering { color: var(--built); }
+.t-health { color: var(--in-use); }
+.t-family { color: var(--learning); }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.tl-item { display: grid; grid-template-columns: 13rem 1.5rem minmax(0, 1fr); column-gap: 1rem; padding: 0 0 2.25rem; }
+.tl-item:first-child { padding-top: 2rem; }
+.tl-date { font: 0.78rem/1.6 var(--mono); color: var(--fg-muted); padding-top: 0.2rem; }
+.tl-item:first-child .tl-date { padding-top: 0.2rem; }
+.tl-rail { position: relative; }
+.tl-rail::before { content: ""; position: absolute; left: 50%; top: 0.55rem; bottom: -2.25rem; width: 1px; background: var(--line-strong); transform: translateX(-0.5px); }
+.tl-item:first-child .tl-rail::before { top: 0.55rem; }
+.tl-item:last-child .tl-rail::before { display: none; }
+.tl-dot { position: absolute; left: 50%; top: 0.3rem; width: 0.65rem; height: 0.65rem; margin-left: -0.325rem; border-radius: 50%; background: var(--fg-muted); border: 1.5px solid var(--fg-muted); }
+.is-hollow .tl-dot { background: var(--bg); }
+.tl-body h2 { font: 500 1.2rem/1.35 var(--serif); letter-spacing: -0.015em; margin: 0; }
+.tl-body p { margin: 0; max-width: 62ch; }
+.tl-body p + p, .tl-body h2 + p { margin-top: 0.6rem; }
+.tl-summary { color: var(--fg-soft); }
+.tl-line { color: var(--fg-soft); font-size: 0.9rem; }
+.tl-k { font: 0.72rem var(--mono); letter-spacing: 0.02em; color: var(--fg-muted); }
+.tl-k.t-health { color: var(--in-use); }
+.tl-k.t-family { color: var(--learning); }
+.tl-insight { color: var(--fg-muted); font-size: 0.9rem; }
+.tl-insight em { font-family: var(--serif); font-size: 1rem; }
+.tl-evidence { margin-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; font-size: 0.875rem; }
+.tl-evidence ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.tl-evidence li > span { color: var(--fg-muted); }
+.journey-cta { border-top: 1px solid var(--line-strong); padding: 2.5rem 0 1rem; }
+.journey-cta h2 { font: 500 1.2rem/1.35 var(--serif); letter-spacing: -0.015em; margin: 0; }
+.journey-cta .links { margin-top: 0.9rem; }
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 2.5rem; }
   .project { grid-template-columns: 1fr; gap: 0.75rem; }
@@ -519,6 +566,7 @@ code { font: 0.85em var(--mono); background: var(--bg-elevated); padding: 0.1em 
   .setup-group { grid-template-columns: 1fr; gap: 1.25rem; }
   .story-part { grid-template-columns: 1fr; gap: 0.75rem; }
   .idea, .article { grid-template-columns: 1fr; gap: 0.6rem; }
+  .tl-item { grid-template-columns: 8rem 1.25rem minmax(0, 1fr); }
   .article-meta { flex-direction: row; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; }
   .article-meta .years { margin: 0; }
   .idea-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
@@ -537,4 +585,14 @@ code { font: 0.85em var(--mono); background: var(--bg-elevated); padding: 0.1em 
   .tool { grid-template-columns: 1fr; gap: 0.15rem; }
   .pager { grid-template-columns: 1fr; }
   .pager a:last-child { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .journey-why { grid-template-columns: 1fr; gap: 0.75rem; }
+  .tl-item { grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: 0.75rem; }
+  .tl-rail { grid-column: 1; grid-row: 1 / span 2; }
+  .tl-date { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .tl-body { grid-column: 2; grid-row: 2; margin-top: 0.25rem; }
+  .tl-rail::before { top: 0.4rem; }
+  .tl-dot { top: 0.15rem; }
 }
