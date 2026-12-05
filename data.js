@@ -11,8 +11,8 @@ window.SITE = {
   headline: "Inference engineering, plus RAG, agents, evals and the data pipelines behind them.",                       // about page title
   intro: "I focus on inference engineering: how models are quantized, served and profiled. Alongside it, I build RAG systems, agents and LLM applications, backed by more than 5 years of software, data and analytics engineering. My projects pair practical engineering with evaluation.",                          // opening paragraph on the about page
 
-  // optional pages: true shows them in the nav
-  pages: { ideas: false, photos: false, articles: false },
+  // optional pages: true shows them in the nav (journey: false hides the Journey page and its nav link)
+  pages: { journey: true, ideas: false, photos: false, articles: false },
 
   // false hides empty fields and sample entries
   showPlaceholders: true
@@ -117,6 +117,82 @@ window.EDUCATION = [
     note: "Focus: Software Engineering, Cyber Security"
   }
 ];
+
+// Journey page. Text in [BRACKETS] is a placeholder to fill in; it shows as written.
+// entry: { date, title, summary, status?, evidence?: [{ label, url }], health?, family?, insight?, hollow? }
+// status: shipped | in_progress | planned | learning_build. An empty url shows the label as plain text.
+// hollow: true (or status "planned") draws a hollow dot for something not done yet.
+window.JOURNEY = {
+  eyebrow: "Mani · Journey · Feb 2026 – present",
+  title: "The transition year",
+  introTitle: "Why I took this year",
+  intro: [
+    "In February 2026, after six years in software engineering and data, I left my role as a data lead. Long hours had cost me my fitness, I wanted time with my family, and I'd become convinced my next chapter was in applied AI. I couldn't do any of these justice part-time, so I gave myself a year to do all three properly.",
+    "This page is what that year looked like: what I learned, what I built, and what changed in how I think."
+  ],
+  threads: ["Engineering", "Health", "Family"],
+  cta: { title: "Want the details on any of this?" },
+  entries: [
+    {
+      date: "Feb 2026",
+      title: "The decision",
+      summary: "Left my data lead role to reset health, family time and career direction.",
+      health: "[STARTING POINT, e.g. Started training again from scratch]",
+      family: "[ONE LINE OR OMIT]"
+    },
+    {
+      date: "[MAR–APR 2026]",
+      title: "Foundations",
+      summary: "Backend engineering principles: API design, async I/O, persistence, system design (LLD/HLD). Daily DSA practice.",
+      evidence: [{ label: "[NOTES REPO URL]", url: "" }, { label: "[DSA TRACKER URL]", url: "" }],
+      health: "[MILESTONE]",
+      insight: "[WHAT CHANGED]"
+    },
+    {
+      date: "[MAY–JUL 2026]",
+      title: "Applied GenAI",
+      summary: "DeepLearning.AI courses in RAG and agentic AI, then small MVPs to apply them.",
+      evidence: [{ label: "[CERTIFICATE URLS]", url: "" }, { label: "[RAG MVP REPO URL]", url: "" }],
+      insight: "Retrieval quality matters more than model choice."
+    },
+    {
+      date: "[AUG 2026]",
+      title: "Pulled into inference",
+      status: "learning_build",
+      summary: "Built a quantize → serve → benchmark pipeline for Mistral-7B on RunPod, typing every step by hand to understand it. This is where my interest in inference engineering started: KV cache, quantization trade-offs, vLLM.",
+      evidence: [{ label: "[REPO + BENCHMARK URL]", url: "" }],
+      health: "[MILESTONE]"
+    },
+    {
+      date: "[OCT 2026]",
+      title: "Real-world FDE work: a bicycle retailer and distributor",
+      status: "in_progress",
+      summary: "Digitizing a family bicycle manufacturing and distribution business across Andhra Pradesh and Telangana: customer onboarding and data digitization in parallel, plus a custom bike configurator web app.",
+      evidence: [{ label: "[CASE STUDY URL]", url: "" }, { label: "[CONFIGURATOR DEMO URL]", url: "" }],
+      insight: "[WHAT CHANGED]"
+    },
+    {
+      date: "[OCT–NOV 2026]",
+      title: "BenchBrief",
+      status: "in_progress",
+      summary: "A RAG system that summarizes case filings and surfaces relevant precedent for judges (not verdicts), scoped to N.D. Cal contract disputes. Ingestion, chunking, Supabase, Pinecone, hybrid retrieval and the generation pipeline work on real CourtListener data; observability and self-hosted vLLM serving are next.",
+      evidence: [{ label: "[REPO URL]", url: "" }, { label: "[ARCHITECTURE WRITE-UP URL]", url: "" }]
+    },
+    {
+      date: "[NOV 2026]",
+      title: "A course correction",
+      hollow: true,
+      summary: "I noticed I was starting more than I was finishing. My curiosity pulls me toward building everything at once. So I narrowed down: one active build at a time, a written definition of done before starting, and new ideas go into a backlog instead of a new repo."
+    },
+    {
+      date: "[DEC 2026 – JAN 2027]",
+      title: "Now and next",
+      status: "planned",
+      summary: "Finish BenchBrief end to end with self-hosted vLLM serving and a daily Airflow data pipeline. Go deeper on quantization in vLLM and SGLang. Looking for AI engineering and forward deployed engineering roles.",
+      health: "[WHERE YOU ARE NOW VS. FEBRUARY]"
+    }
+  ]
+};
 
 // Katha-31M: every number for that project lives here. The project entry below only reads from it.
 // Values marked "planned config" are to be confirmed. TODO strings render as placeholders.
@@ -610,6 +686,94 @@ window.PROJECTS = [
               "The aim is to quantify build-up value rather than just final clicks."
             ]
           }
+        ]
+      },
+      { title: "Links", links: true }
+    ]
+  },
+  {
+    title: "Tollgate",
+    slug: "tollgate",
+    status: "built",
+    short: "An API-key gateway for vLLM with rate limiting, load shedding and token metering",
+    summary: "An API-key gateway for vLLM that adds authentication, rate limiting, load shedding, metrics and per-key token metering in front of a GPU inference endpoint.",
+    stack: ["Python", "FastAPI", "httpx", "pydantic-settings", "SQLite", "Prometheus", "Grafana", "Docker", "Docker Compose", "pytest"],
+    links: [{ label: "Code", url: "https://github.com/ucmani/tollgate.git" }],
+    sections: [
+      {
+        title: "Highlights",
+        points: [
+          "OpenAI-compatible proxy for chat completions, with streaming (SSE) and non-streaming responses.",
+          "Per-user API keys that can be revoked instantly, with per-key rate limiting and a token usage ledger.",
+          "Load shedding returns a fast 503 instead of queueing behind a saturated GPU.",
+          "The gateway holds the vLLM credential, so clients never see it."
+        ]
+      },
+      {
+        title: "Why I built it",
+        text: [
+          "A bare vLLM server on a GPU pod has one shared API key and no protection.",
+          "Exposing it to real users means anyone with the key can use unlimited tokens, a traffic burst can saturate the GPU and slow everyone down, and there is no record of who used what."
+        ]
+      },
+      {
+        title: "How it works",
+        groups: [
+          {
+            title: "Architecture",
+            text: "Client → Tollgate (FastAPI) → vLLM on RunPod. Tollgate exposes `/metrics` for Prometheus, which feeds Grafana."
+          },
+          {
+            title: "Access and limits",
+            points: [
+              "**API keys:** per-user keys (`mk_<id>_<secret>`), stored as SHA-256 hashes, compared in constant time and revocable instantly.",
+              "**Rate limiting:** a token bucket per key, with `Retry-After`.",
+              "**Load shedding:** a cap on concurrent upstream requests.",
+              "**Request limits:** a request body size limit and a `max_tokens` cap."
+            ]
+          },
+          {
+            title: "Observability and operations",
+            points: [
+              "**Tracing and logs:** request IDs forwarded to vLLM, and JSON logs.",
+              "**Metrics:** Prometheus metrics and a Grafana dashboard.",
+              "**Usage:** a per-request token usage ledger in SQLite, with a CLI report.",
+              "**Health:** liveness (`/health`) and readiness (`/ready`) endpoints.",
+              "**Configuration:** fail-fast."
+            ]
+          }
+        ]
+      },
+      {
+        title: "Decisions and trade-offs",
+        points: [
+          "**Stop generating for nobody:** the streaming relay closes the upstream connection when the client disconnects, so vLLM stops generating.",
+          "**Concurrency limit:** a semaphore whose slot is held for the whole stream and released on every exit path.",
+          "**Streamed token counts:** read from the final usage chunk, requested via `stream_options.include_usage`.",
+          "**Auditable usage:** stored as per-request events with a request ID, not running totals, so any total can be audited and traced to logs.",
+          "**Validated at startup:** a missing setting stops the app immediately instead of failing on the first request."
+        ]
+      },
+      {
+        title: "Results",
+        text: "I have not run the load test or measured cost per token yet.",
+        table: {
+          title: "Tollgate results",
+          head: ["Measure", "Value"],
+          rows: [
+            ["p95 latency", "TODO: p95 latency at N concurrent requests"],
+            ["Cost per 1M tokens", "TODO: cost per 1M tokens"],
+            ["Grafana dashboard", "TODO: Grafana dashboard screenshot"]
+          ]
+        }
+      },
+      {
+        title: "Limitations",
+        points: [
+          "Built for a single instance: keys and usage live in SQLite, and the rate limiter is in memory.",
+          "`/metrics` is unauthenticated and should stay on an internal network.",
+          "There is no TLS in the container.",
+          "A stream interrupted by the client records no token usage."
         ]
       },
       { title: "Links", links: true }
