@@ -468,6 +468,71 @@
     }
   }
 
+  /* ---------- Interests page ---------- */
+
+  var interestsEl = $(".interests");
+  if (interestsEl) {
+    var INT = SITE.interests || {};
+
+    $(".players").innerHTML = (INT.players || []).map(function (pl, i) {
+      var id = "pl-" + (i + 1);
+      var note = pl.note ? esc(pl.note) : ph("Note: one short line");
+      // keep tooltips of players near the left edge inside the pitch
+      var edge = pl.x < 15 ? " tip-start" : "";
+      return '<li class="player' + edge + '" style="--x:' + Number(pl.x) + ";--y:" + Number(pl.y) + '">' +
+        '<div class="player-hit" tabindex="0" role="group" aria-labelledby="' + id + '"' + (note ? ' aria-describedby="' + id + '-note"' : "") + ">" +
+        '<span class="player-no" aria-hidden="true">' + (i + 1) + "</span>" +
+        '<span class="player-name" id="' + id + '">' + esc(pl.name) + "</span>" +
+        (note ? '<span class="player-note" id="' + id + '-note" role="tooltip">' + note + "</span>" : "") +
+        "</div></li>";
+    }).join("");
+
+    var benchNo = (INT.players || []).length;
+    $(".bench-groups").innerHTML = (INT.bench || []).map(function (g) {
+      var id = "bench-" + slug(g.label);
+      var tokens = (g.tokens || []).filter(function (t) { return t.name; }).map(function (t, i) {
+        var tid = id + "-" + i;
+        return '<li><div class="token" tabindex="0" role="group" aria-labelledby="' + tid + '"><span class="token-dot" aria-hidden="true">' + (++benchNo) + "</span>" +
+          '<span class="token-name" id="' + tid + '">' + esc(t.name) + "</span></div></li>";
+      }).join("");
+      return tokens ? '<div><h4 class="mono-label" id="' + id + '">' + esc(g.label) + '</h4><ul class="tokens" aria-labelledby="' + id + '">' + tokens + "</ul></div>" : "";
+    }).join("");
+
+    $(".garage").hidden = !INT.showGarage;
+
+    var onTrack = INT.onTrack || "BenchBrief";
+    $(".track-name").textContent = onTrack;
+
+    var garage = INT.garage || [];
+    var bays = $(".bays");
+    var board = $(".bay-board");
+    var bayNo = function (i) { return "bay " + (i < 9 ? "0" : "") + (i + 1); };
+
+    var showBay = function (i) {
+      var b = garage[i];
+      bays.querySelectorAll("button").forEach(function (el, j) { el.setAttribute("aria-pressed", String(i === j)); });
+      board.innerHTML =
+        '<div><p class="mono-label">' + bayNo(i) + "</p><h3>" + esc(b.name) + "</h3>" +
+        '<p class="bay-after">fits after: ' + esc(onTrack) + " ships</p></div>" +
+        '<div><p class="mono-label">improves</p><p>' + rich(b.improves) + "</p></div>" +
+        '<div><p class="mono-label">parts needed</p><ul>' +
+        (b.parts || []).map(function (x) { return "<li>" + rich(x) + "</li>"; }).join("") + "</ul></div>";
+    };
+
+    bays.innerHTML = garage.map(function (b, i) {
+      return '<button type="button" class="bay" aria-pressed="false" aria-controls="bay-board">' +
+        '<span class="shutter" aria-hidden="true"></span>' +
+        '<span class="mono-label">' + bayNo(i) + "</span>" +
+        '<svg class="bay-car" viewBox="0 0 44 108" aria-hidden="true" focusable="false"><use href="#car"/></svg>' +
+        '<span class="bay-name">' + esc(b.name) + "</span></button>";
+    }).join("");
+    bays.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (btn) showBay(Array.prototype.indexOf.call(bays.children, btn));
+    });
+    if (garage.length) showBay(0);
+  }
+
   /* ---------- Journey page ---------- */
 
   var journeyEl = $(".journey");

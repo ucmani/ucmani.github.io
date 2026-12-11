@@ -12,10 +12,92 @@ window.SITE = {
   intro: "I focus on inference engineering: how models are quantized, served and profiled. Alongside it, I build RAG systems, agents and LLM applications, backed by more than 5 years of software, data and analytics engineering. My projects pair practical engineering with evaluation.",                          // opening paragraph on the about page
 
   // optional pages: true shows them in the nav (journey: false hides the Journey page and its nav link)
-  pages: { journey: true, ideas: false, photos: false, articles: false },
+  pages: { journey: false, interests: true, ideas: false, photos: false, articles: false },
 
   // false hides empty fields and sample entries
   showPlaceholders: true
+};
+
+// Interests page
+window.SITE.interests = {
+  // true shows The garage section
+  showGarage: false,
+
+  // current build: shown on the track and in each bay's "fits after" line
+  onTrack: "BenchBrief",
+
+  // Starting XI, 4-4-2, in jersey order: 1 goalkeeper, 2-5 defenders, 6-9 midfielders, 10-11 forwards.
+  // The jersey number is the position in this list, so swapping two players means editing two lines.
+  // x: % from own goal to the opponent's. y: % down the pitch.
+  // This is what I'm working with now, not a skill rating.
+  // note: one short line shown on hover or focus. Empty shows a placeholder.
+  players: [
+    { line: "GK", name: "Python", x: 7, y: 50, note: "" },
+    { line: "DEF", name: "Backend engineering and system design", x: 25, y: 15, note: "" },
+    { line: "DEF", name: "Analytics engineering", x: 25, y: 38, note: "" },
+    { line: "DEF", name: "Data science", x: 25, y: 62, note: "" },
+    { line: "DEF", name: "Data engineering", x: 25, y: 85, note: "" },
+    { line: "MID", name: "RAG", x: 52, y: 14, note: "" },
+    { line: "MID", name: "AI applications", x: 52, y: 38, note: "" },
+    { line: "MID", name: "Quantization", x: 52, y: 62, note: "" },
+    { line: "MID", name: "Profiling and observability", x: 52, y: 86, note: "" },
+    { line: "FWD", name: "Model deployment", x: 80, y: 36, note: "" },
+    { line: "FWD", name: "Inference and vLLM", x: 80, y: 64, note: "" }
+  ],
+
+  // On the bench. Numbered from 12, in this order, continuing after the starting XI.
+  bench: [
+    {
+      label: "skills",
+      tokens: [
+        { name: "DSA and data structures" },
+        { name: "FastAPI" },
+        { name: "Airflow" },
+        { name: "LangGraph" },
+        { name: "PyTorch" },
+        { name: "Distributed systems" },
+        { name: "Production patterns" },
+        { name: "LLMs" },
+        { name: "Forward-deployed work" },
+        { name: "Evals" },
+        { name: "Training" }
+      ]
+    },
+    {
+      label: "interests",
+      tokens: [
+        { name: "Chip design" },
+        { name: "Cyber security" },
+        { name: "Ethical hacking" },
+        { name: "Law" },
+        { name: "Medicine" },
+        { name: "Quant trading" },
+        { name: "Sports analytics" }
+      ]
+    },
+    {
+      label: "outside work",
+      tokens: [
+        { name: "Boxing" },
+        { name: "Violin (learning)" },
+        { name: "Gym" },
+        { name: "Badminton" },
+        { name: "Pickleball" },
+        { name: "Basketball" },
+        { name: "8-ball pool" }
+      ]
+    }
+  ],
+
+  // The garage: ideas, not projects. One bay each, in this order.
+  garage: [
+    { name: "LLM router audit", improves: "how I choose a model for each task, by cost and quality.", parts: ["a judge model", "a test set of real tasks", "two or three candidate models"] },
+    { name: "Context compressor", improves: "the cost of long coding-agent sessions.", parts: ["a scoring method I build myself", "a baseline to beat"] },
+    { name: "Chip-to-token visualizer", improves: "how I explain inference from the hardware up.", parts: ["a storyboard", "one hardware concept to start with"] },
+    { name: "Portfolio research agent", improves: "a real agent I would use every week, on my own holdings.", parts: ["read-only access to my portfolio data", "guardrails: it researches, I decide"] },
+    { name: "Ask the stats", improves: "building agents over messy, structured data.", parts: ["one public sports dataset", "questions to grade answers against"] },
+    { name: "Web request visualizer", improves: "how clearly I can teach request flow across protocols.", parts: ["REST, gRPC and GraphQL examples", "one request traced end to end"] }
+  ]
 };
 
 // rows: [{ label, tools: [{ name, url? }], note? }]
